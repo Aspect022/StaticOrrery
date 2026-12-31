@@ -174,37 +174,20 @@ function calc(a, e, t) {
 
 ## Project Structure
 
-Understanding the project structure will help you contribute effectively:
-
-```
-StaticOrrery/
-├── app.js              # Main Three.js solar system logic
-├── index.html          # Landing page
-├── star.html           # Solar system visualization page
-├── game1.js/html/css   # Space Shooter game files
-├── game2.js/html/css   # Space Shuffler puzzle files
-├── resource.html       # Resources and credits page
-├── style.css           # Main styles
-├── style2.css          # Landing page styles
-├── textures/           # Planet and space texture images
-└── images/             # UI and game images
-```
-
-### Key Files to Understand
-
-- **app.js**: Contains all the Three.js logic for rendering the solar system
-  - Planet creation and texturing
-  - Orbital mechanics calculations
-  - Camera controls and interactions
-  - Animation loop
-
-- **star.html**: The main visualization page that imports Three.js and app.js
-
-- **game1.js/game2.js**: Independent game logic
+| Path | What it does |
+| --- | --- |
+| `index.html`, `src/main.js` | The orrery page: date, controls and planet facts |
+| `src/scene.js` | The 3D model, made with three.js |
+| `src/orbits.js` | Where the planets are on a date |
+| `src/planets.js` | Names, sizes and facts |
+| `about.html` | How it works and who made it |
+| `public/textures` | Planet textures |
+| `public/games` | The two games |
+| `test` | Tests for the orbits |
 
 ## Testing
 
-Before submitting a pull request:
+Before submitting a pull request, run `npm test` and `npm run build`, then:
 
 1. **Visual Testing**:
    - Open the application in multiple browsers
@@ -232,31 +215,9 @@ Before submitting a pull request:
 
 ### Adding a New Planet or Celestial Body
 
-1. Add texture to `/textures/` directory
-2. Update `planetsData` array in `app.js`:
-   ```javascript
-   {
-       name: "Pluto",
-       texture: "textures/pluto.jpg",
-       semi_major_axis: 1450,
-       eccentricity: 0.2488,
-       period: 7816176000,
-       inclination: 17.14,
-       size: 0.8,
-       color: 0x8b7355,
-       rotationSpeed: 0.00001,
-       orbitalSpeed: 0.47,
-       info: "Dwarf planet in the Kuiper belt",
-       nasaLink: "https://science.nasa.gov/dwarf-planets/pluto/facts/"
-   }
-   ```
-
-### Adding New Visual Effects
-
-1. Study existing shader code in `app.js` (sun glow effect)
-2. Create shader materials using Three.js ShaderMaterial
-3. Test performance impact
-4. Document any new uniforms or parameters
+1. Add its texture to `public/textures`, as WebP and at most 2048 pixels wide
+2. Add its orbital elements to `ELEMENTS` in `src/orbits.js`, and a test with a known position
+3. Add its name, size and facts to `src/planets.js`
 
 ### Improving Performance
 
