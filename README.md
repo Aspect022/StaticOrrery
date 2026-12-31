@@ -1,184 +1,63 @@
-# StaticOrrery 🌌
+# StaticOrrery
 
-[![NASA Space Apps Challenge 2024](https://img.shields.io/badge/NASA%20Space%20Apps-2024-blue.svg)](https://www.spaceappschallenge.org/)
-[![Three.js](https://img.shields.io/badge/Three.js-v0.169.0-green.svg)](https://threejs.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+A brass orrery in the browser. Pick any day between 1800 and 2050, and the planets stand where the real ones are.
 
-An interactive 3D solar system visualization web application built with Three.js. Explore planets, their orbits, and learn about our amazing solar system through an immersive experience!
+**[Open the orrery](https://aspect022.github.io/StaticOrrery/)**
 
-![Solar System Screenshot](images/solar_system.webp)
+![A brass model of the solar system on 1 January 2027, with a ring of months around it](docs/orrery.webp)
 
-## 🌟 Features
+- Let time run at a day, a month or a year per second, or click the date to jump to another one.
+- Choose a planet to fly to it and see how far it is from the Sun and the Earth on that date.
+- The outer ring shows the month. The blue bead on it follows the Earth.
+- "True distances" shows the real gaps between the orbits, and how close to the Sun the first four planets are.
 
-- **Interactive 3D Solar System**: Realistic planetary orbits with accurate scaling and spacing
-- **Planet Selection**: Click on any planet to zoom in and learn more about it
-- **Orbital Mechanics**: Simulated elliptical orbits with proper eccentricity and inclination
-- **Visual Effects**: 
-  - Sun with glow effect and solar flare particles
-  - Planetary rings (Saturn, Jupiter, Uranus, Neptune)
-  - Moon orbiting Earth
-  - Starry space background
-- **Educational Information**: NASA links and facts about each planet
-- **Mini Games**:
-  - **Space Shooter**: Test your reflexes in this action-packed game
-  - **Space Shuffler**: Solve space-themed puzzles
-- **Responsive Controls**: Zoom, pan, and rotate to explore from any angle
+There are also two small games: a space shooter and a sliding puzzle.
 
-## 🚀 Quick Start
+## How accurate it is
 
-### Prerequisites
+The positions come from NASA JPL's [approximate orbital elements](https://ssd.jpl.nasa.gov/planets/approx_pos.html) and are right to a fraction of a degree. [`src/orbits.js`](src/orbits.js) solves Kepler's equation for each planet and turns the result into a position around the Sun.
 
-- Modern web browser (Chrome, Firefox, Safari, or Edge)
-- Node.js and npm (for local development)
+The [tests](test/orbits.test.js) compare it with events that really happened:
 
-### Installation
+| Event | Check |
+| --- | --- |
+| 27 August 2003, Mars at its closest in 60,000 years | 0.3727 AU from the Earth |
+| 21 December 2020, great conjunction | Jupiter and Saturn within 0.2° in the sky |
+| 6 June 2012, transit of Venus | Venus in line with the Earth and the Sun |
+| 11 November 2019, transit of Mercury | Mercury in line with the Earth and the Sun |
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Aspect022/StaticOrrery.git
-   cd StaticOrrery
-   ```
+The planets themselves are drawn far too large, because at the right size you wouldn't see them. The Moon follows its average motion only.
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## Run it
 
-3. **Run the application**
-   
-   Simply open `index.html` in your web browser:
-   ```bash
-   # On macOS
-   open index.html
-   
-   # On Linux
-   xdg-open index.html
-   
-   # On Windows
-   start index.html
-   ```
-   
-   Or use a local web server (recommended):
-   ```bash
-   # Using Python 3
-   python -m http.server 8000
-   
-   # Using Node.js http-server (install globally: npm install -g http-server)
-   http-server -p 8000
-   ```
-   
-   Then open your browser and navigate to `http://localhost:8000`
+You need Node.js 22 or newer.
 
-## 📖 Usage
-
-### Navigation
-
-- **Mouse Left Click + Drag**: Rotate the camera around the solar system
-- **Mouse Right Click + Drag**: Pan the camera
-- **Mouse Scroll**: Zoom in and out
-- **Click on a Planet**: Select and focus on a specific planet
-
-### Exploring Pages
-
-1. **Home Page** (`index.html`): Landing page with project information and team details
-2. **Solar System Explorer** (`star.html`): Interactive 3D visualization of the solar system
-3. **Games**:
-   - `game1.html`: Space Shooter - Defend against incoming enemies!
-   - `game2.html`: Space Shuffler - Solve the starry night puzzle
-4. **Resources** (`resource.html`): Learn about the technologies and resources used
-
-## 🏗️ Project Structure
-
-```
-StaticOrrery/
-├── index.html          # Landing page
-├── star.html           # Main solar system visualization
-├── app.js              # Three.js solar system logic
-├── game1.html/js/css   # Space Shooter game
-├── game2.html/js/css   # Space Shuffler puzzle
-├── resource.html       # Resources page
-├── style.css           # Main stylesheet
-├── style2.css          # Secondary stylesheet
-├── textures/           # Planet and space textures
-│   ├── earth.jpg
-│   ├── mars.jpg
-│   ├── jupiter.jpg
-│   └── ... (other planetary textures)
-├── images/             # Game and UI images
-├── package.json        # Project dependencies
-└── node_modules/       # Node.js dependencies (generated)
+```bash
+npm install
+npm run dev
+npm test
+npm run build
 ```
 
-## 🛠️ Technologies Used
+The build in `dist` is a static site. Every push to `main` is tested and published to GitHub Pages, and Vercel can deploy it without any settings.
 
-- **[Three.js](https://threejs.org/)** (v0.169.0) - 3D graphics library
-- **[Tween.js](https://github.com/tweenjs/tween.js/)** (v0.9.0) - Animation library for smooth transitions
-- **HTML5/CSS3/JavaScript** - Core web technologies
-- **[Font Awesome](https://fontawesome.com/)** - Icons
-- **NASA Resources** - Planetary data and textures
+| Path | What it does |
+| --- | --- |
+| `src/orbits.js` | Positions of the planets and the Moon |
+| `src/scene.js` | The 3D model, made with three.js |
+| `src/main.js` | Date, controls and planet facts |
+| `public/games` | The two games |
 
-## 🎯 Planetary Data
+## Team
 
-The application simulates realistic orbital mechanics including:
+Made for the NASA Space Apps Challenge 2024 by team JAAS'zzz Code:
 
-- **Semi-major axis**: Distance from the Sun
-- **Eccentricity**: Orbital shape (0 = perfect circle, >0 = ellipse)
-- **Orbital period**: Time to complete one orbit
-- **Inclination**: Tilt of orbit relative to the ecliptic plane
-- **Rotation speed**: Planetary day length
-- **Orbital speed**: Movement around the Sun
+- **R L Jayesh**, 3D animation and the solar system models
+- **Ayesha**, web pages and features for the models
+- **Sanjana B Kulkarni**, development and integration of the animations
+- **Amogh A Kashyap**, scale, spacing and orbital motion
+- **Shravya**, research and writing about the planets
 
-All planetary data is based on NASA resources and scientific measurements.
+## License
 
-## 👥 Team - JAAS'zzz Code
-
-This project was created for **NASA Space Apps Challenge 2024** by:
-
-- **R L Jayesh** - 3D Animator, responsible for creating the solar system models
-- **Ayesha** - Web page maintenance and feature addition to the solar models
-- **Sanjana B Kulkarni** - Developer, integrating animations into the interactive platform
-- **Amogh A Kashyap** - Integration of scaling and spacing for planets and orbital motions
-- **Shravya** - Researcher and content writer for all planetary information
-
-## 🤝 Contributing
-
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to:
-
-- Report bugs
-- Suggest features
-- Submit pull requests
-- Follow our code of conduct
-
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🔒 Security
-
-For security concerns or vulnerability reports, please see our [SECURITY.md](SECURITY.md) file.
-
-## 🙏 Acknowledgments
-
-- [NASA](https://www.nasa.gov/) - For planetary data and inspiration
-- [NASA Space Science Data Coordinated Archive](https://nssdc.gsfc.nasa.gov/) - For orbital and astronomical data
-- [Three.js Community](https://discourse.threejs.org/) - For excellent documentation and support
-- [Space Apps Challenge](https://www.spaceappschallenge.org/) - For organizing this amazing event
-
-## 📚 Resources
-
-- [Three.js Documentation](https://threejs.org/docs/)
-- [NASA Planetary Fact Sheets](https://nssdc.gsfc.nasa.gov/planetary/factsheet/)
-- [WebGL Fundamentals](https://webglfundamentals.org/)
-
-## 🐛 Known Issues
-
-- Performance may vary on older devices due to complex 3D rendering
-- Some planetary textures may take time to load on slower connections
-
-## 📞 Contact
-
-For questions or feedback, please open an issue on [GitHub](https://github.com/Aspect022/StaticOrrery/issues).
-
----
-
-Made with ❤️ and ☕ by Team JAAS'zzz Code for NASA Space Apps Challenge 2024
+[MIT](LICENSE)

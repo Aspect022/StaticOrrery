@@ -1,65 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solar System Exploration</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style2.css">
-</head>
-<body>
-    <div class="stars"></div>
-    <div class="twinkling"></div>
-    
-    <header>
-        <div class="container">
-            <h1>Embark on a Journey Beyond the Stars</h1>
-            <p>Explore our amazing solar system, learn about the planets, and discover the resources used to build this project.</p>
-        </div>
-    </header>
-    <nav>
-        <div class="container">
-            <ul>
-                <li><a href="star.html"><i class="fas fa-globe-americas"></i> Explore the Solar System</a></li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle"><i class="fas fa-gamepad"></i> Games</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="game2.html">Space Shuffler</a></li>
-                        <li><a href="game1.html">Space Shooter</a></li>
-                    </ul>
-                </li>
-                <li><a href="resource.html"><i class="fas fa-book"></i> Project Resources</a></li>
-            </ul>
-        </div>
-    </nav>
-    
-    <main>
-        <section class="about">
-            <div class="container">
-                <h2><i class="fas fa-rocket"></i> About the Project</h2>
-                <p>We created this project to bring the wonders of our solar system to life. Using 3D animations and interactive models, we aim to educate and inspire curiosity about the planets, stars, and other celestial bodies. Our goal is to make space exploration more accessible to everyone.</p>
-            </div>
-        </section>
-        
-        <section class="team">
-            <div class="container">
-                <h2><i class="fas fa-users"></i> The Team</h2>
-                <p>This project was made possible by a team of talented individuals:</p>
-                <ul>
-                    <li><strong>R L Jayesh:</strong> 3D Animator, responsible for creating the solar system models.</li>
-                    <li><strong>Ayesha:</strong> Web page maintenance and feature addition to the solar models.</li>
-                    <li><strong>Sanjana B Kulkarni:</strong> Developer, integrating animations into the interactive platform.</li>
-                    <li><strong>Amogh A Kashyap:</strong> Integration of scaling and spacing for planets and orbital motions.</li>
-                    <li><strong>Shravya:</strong> Researcher and content writer for all planetary information.</li>
-                </ul>
-            </div>
-        </section>
-    </main>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StaticOrrery: where the planets are today</title>
+    <meta name="description" content="A brass orrery in the browser. Pick any date and see where the planets really are." />
+    <meta name="theme-color" content="#10231f" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body class="orrery">
+    <div id="model" role="img" aria-label="A brass model of the solar system with a ring of months around it"></div>
+    <div id="labels" aria-hidden="true"></div>
 
-    <footer>
-        <div class="container">
-            <p>&copy; NASA Space Apps 2024 | Designed by JAAS'zzz code</p>
-        </div>
-    </footer>
-</body>
+    <header>
+      <h1>The planets on</h1>
+      <label class="date">
+        <span id="shown"></span>
+        <input type="date" id="date" min="1800-01-01" max="2050-12-31" aria-label="Date" />
+      </label>
+    </header>
+
+    <nav>
+      <a href="./about.html">About</a>
+      <a href="./games/game1.html">Space shooter</a>
+      <a href="./games/game2.html">Puzzle</a>
+    </nav>
+
+    <section class="planets" aria-label="Planets"></section>
+
+    <section class="details" aria-live="polite" hidden></section>
+
+    <form class="controls">
+      <button type="button" id="play"></button>
+      <fieldset>
+        <legend>Each second is</legend>
+        <label><input type="radio" name="speed" value="1" checked /><span>a day</span></label>
+        <label><input type="radio" name="speed" value="30" /><span>a month</span></label>
+        <label><input type="radio" name="speed" value="365.25" /><span>a year</span></label>
+      </fieldset>
+      <button type="button" id="today">Today</button>
+      <label class="switch"><input type="checkbox" id="distances" /><span>True distances</span></label>
+    </form>
+  </body>
 </html>

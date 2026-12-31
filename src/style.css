@@ -1,0 +1,434 @@
+:root {
+  --green: #10231f;
+  --deep: #0a1815;
+  --cream: #f1e6cd;
+  --soft: #b9b79f;
+  --brass: #d8ab5c;
+  --line: rgb(216 171 92 / 0.34);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  height: 100%;
+  background: var(--deep);
+}
+
+body {
+  min-height: 100%;
+  color: var(--cream);
+  font: 500 17px/1.45 "Alegreya Sans", sans-serif;
+}
+
+h1,
+h2,
+.date {
+  font-family: Marcellus, serif;
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: rgb(216 171 92 / 0.14);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* The orrery */
+.orrery {
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 46%, #1d3f37, var(--green) 46%, var(--deep) 86%);
+}
+
+#model,
+#labels {
+  position: fixed;
+  inset: 0;
+}
+
+#model canvas {
+  display: block;
+  touch-action: none;
+}
+
+#model p {
+  max-width: 32ch;
+  margin: 40vh auto 0;
+  text-align: center;
+}
+
+#labels {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#labels span {
+  position: absolute;
+  font-size: 15px;
+  text-shadow: 0 0 4px var(--deep), 0 0 10px var(--deep);
+  transition: opacity 0.2s;
+}
+
+.orrery > header {
+  position: fixed;
+  top: 24px;
+  left: 32px;
+}
+
+.orrery h1 {
+  font-size: 20px;
+  color: var(--soft);
+}
+
+.date {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.date span {
+  border-bottom: 1px solid var(--line);
+}
+
+/* The browser's own date picker sits invisibly on top of the date. */
+.date input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.date input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.date:hover span {
+  border-color: var(--brass);
+}
+
+.date:focus-within {
+  outline: 2px solid var(--cream);
+  outline-offset: 6px;
+}
+
+.orrery > nav {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  display: flex;
+}
+
+.orrery > nav a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  text-decoration: none;
+}
+
+.orrery > nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.planets {
+  position: fixed;
+  left: 32px;
+  top: 50%;
+  display: grid;
+  translate: 0 -42%;
+}
+
+.planets button {
+  padding: 0 14px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+  color: var(--cream);
+  text-shadow: 0 0 4px var(--deep), 0 0 10px var(--deep);
+}
+
+.planets [aria-pressed="true"] {
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--brass);
+}
+
+.details {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  width: 356px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgb(10 24 21 / 0.86);
+  translate: 0 -52%;
+}
+
+.details h2 {
+  font-size: 46px;
+  line-height: 1.1;
+}
+
+.details p {
+  margin: 8px 0 18px;
+}
+
+.details dl {
+  margin-bottom: 20px;
+}
+
+.details dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.details dt {
+  color: var(--soft);
+}
+
+.details dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgb(10 24 21 / 0.86);
+  white-space: nowrap;
+}
+
+.controls button {
+  border: 0;
+}
+
+#play {
+  min-width: 76px;
+  color: #22180a;
+  background: var(--brass);
+  font-weight: 700;
+}
+
+#play:hover {
+  background: #ebc37c;
+}
+
+fieldset {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  float: left;
+  padding: 0 8px 0 0;
+  color: var(--soft);
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+fieldset input {
+  position: absolute;
+  opacity: 0;
+}
+
+fieldset span {
+  padding: 5px 9px;
+  border-radius: 4px;
+}
+
+fieldset :checked + span {
+  color: #ffd898;
+  background: rgb(216 171 92 / 0.2);
+}
+
+fieldset :focus-visible + span {
+  outline: 2px solid var(--cream);
+}
+
+.switch {
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brass);
+}
+
+@media (max-width: 860px) {
+  .orrery > header {
+    top: 58px;
+    left: 20px;
+  }
+
+  .orrery > nav {
+    top: 8px;
+    left: 8px;
+    right: auto;
+  }
+
+  .planets {
+    inset: auto 0 126px;
+    display: flex;
+    translate: none;
+    padding: 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .planets button {
+    flex: none;
+    border-left: 0;
+  }
+
+  .planets [aria-pressed="true"] {
+    box-shadow: inset 0 -3px 0 var(--brass);
+  }
+
+  .controls {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    translate: none;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 8px;
+  }
+
+  fieldset {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .details {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 178px;
+    width: auto;
+    padding: 12px 16px;
+    translate: none;
+  }
+
+  .details h2 {
+    font-size: 34px;
+  }
+
+  .details p {
+    margin: 0 0 8px;
+  }
+
+  .details dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    margin: 0;
+  }
+
+  .details dl div {
+    display: block;
+    padding: 5px 0;
+    line-height: 1.25;
+  }
+
+  .details dd {
+    text-align: left;
+  }
+
+  .details button {
+    display: none;
+  }
+}
+
+/* The about page */
+.about {
+  max-width: 720px;
+  margin: auto;
+  padding: 40px 24px 80px;
+  background: none;
+}
+
+.about h1 {
+  margin: 40px 0 16px;
+  font-size: clamp(36px, 7vw, 56px);
+  line-height: 1.08;
+}
+
+.about h2 {
+  margin: 44px 0 10px;
+  font-size: 28px;
+}
+
+.about p + p {
+  margin-top: 12px;
+}
+
+.about ul {
+  padding: 0;
+  list-style: none;
+}
+
+.about li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.about a {
+  text-decoration-color: var(--brass);
+  text-underline-offset: 3px;
+}
