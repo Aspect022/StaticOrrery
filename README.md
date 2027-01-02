@@ -4,7 +4,7 @@ A brass orrery in the browser. Pick any day between 1800 and 2050, and the plane
 
 **[Open the orrery](https://aspect022.github.io/StaticOrrery/)**
 
-[![Watch the demo](docs/cover.webp)](https://github.com/Aspect022/StaticOrrery/releases/tag/demo-video)
+[![Watch the demo](docs/cover.webp)](https://jayeshrl.vercel.app/projects?project=staticorrery)
 
 ![A brass model of the solar system on 1 January 2027, with a ring of months around it](docs/orrery.webp)
 
